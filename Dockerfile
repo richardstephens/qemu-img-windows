@@ -225,3 +225,7 @@ RUN ../configure \
 # --- Build qemu-img ---
 RUN ninja qemu-img.exe
 
+FROM scratch
+
+COPY --from=builder /build/qemu/build /build
+
