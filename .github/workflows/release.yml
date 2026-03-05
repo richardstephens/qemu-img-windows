@@ -1,0 +1,21 @@
+name: Build and release qemu-img.exe
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build qemu-img.exe
+        run: docker build . --output "type=local,dest=./target"
+
+      - name: Upload qemu-img.exe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" ./target/qemu-img.exe
