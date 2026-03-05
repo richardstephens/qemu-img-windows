@@ -227,5 +227,5 @@ RUN ninja qemu-img.exe
 
 FROM scratch
 
-COPY --from=builder /build/qemu/build /build
+COPY --from=builder /build/qemu/build/qemu-img.exe /qemu-img.exe
 
